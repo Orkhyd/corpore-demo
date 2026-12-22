@@ -1,0 +1,433 @@
+.map-d::before {
+  content: "";
+  position: absolute;
+  inset: -40px calc(var(--ext) * -1);
+  background: linear-gradient(rgb(20 11 5 / 0.42) 0 100%), #3a2114 url(/img/body/wood.jpg)
+    var(--ext) 0 / 1092px 420px;
+}
+.map-d {
+  --ink: #2a1c12;
+  --red: #b5261c;
+  --paper: #d6c2a2;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Grenze Gotisch", serif;
+}
+.mp-view {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgb(10 5 2 / 0.7), 0 10px 22px rgb(10 5 2 / 0.6);
+  touch-action: none;
+  cursor: pointer;
+}
+.mp-sheet {
+  position: absolute;
+  inset: 0;
+  --z: 1;
+  --x: 0px;
+  --y: 0px;
+}
+.mp-paper {
+  position: absolute;
+  inset: 0;
+  background: url(/img/map/paper.jpg) center / 100% 100%;
+  transform: translate(var(--x), var(--y)) scale(var(--z));
+  transform-origin: 0 0;
+}
+.mp-sheet canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 144%;
+  height: 144%;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.mp-ink {
+  mix-blend-mode: multiply;
+}
+.mp-sea,
+.mp-beasts,
+.mp-names {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translate(var(--x), var(--y)) scale(var(--z));
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.mp-sea .leg {
+  fill: #7d2417;
+  opacity: 0.86;
+}
+.mp-sea .fall path {
+  fill: none;
+  stroke: #7d2417;
+  stroke-width: 0.95;
+  stroke-linecap: round;
+}
+.mp-sea text {
+  font: italic 9px "IM Fell DW Pica", serif;
+  fill: #7d2417;
+}
+.mp-beasts img,
+.mp-beasts span {
+  position: absolute;
+}
+.mp-beasts span {
+  width: 100px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.05;
+  letter-spacing: .08em;
+  opacity: 0.6;
+}
+.ask .mp-beasts {
+  opacity: 0.25;
+}
+.mp-ship {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 46px;
+  pointer-events: none;
+  transform: translate(
+      calc(var(--px, 0) * var(--z) * 1px - 23px),
+      calc(var(--py, 0) * var(--z) * 1px - 27px)
+    )
+    scaleX(var(--f, 1));
+}
+.mp-name {
+  position: absolute;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(calc(1 / (var(--z) * 0.62 + 0.38)));
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  padding: 0 5px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.mp-name svg {
+  flex: none;
+  margin-top: -2px;
+  overflow: visible;
+}
+@media (hover: hover) {
+  .mp-name:hover {
+    color: var(--red);
+  }
+}
+.mp-name.atoll {
+  flex-direction: column;
+  gap: 0;
+  font-size: 14px;
+  letter-spacing: .01em;
+  width: 57px;
+  height: 46px;
+  padding: 0;
+}
+.mp-name.atoll i {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 0.9;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.mp-name.atoll b {
+  font-weight: 600;
+  line-height: 1.1;
+  margin-top: 5px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-name.atoll svg {
+  width: 10px;
+}
+.mp-name.rest b {
+  font-weight: 400;
+}
+.mp-name.free {
+  color: var(--red);
+  font-size: 16px;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  padding: 14px 12px;
+  background: rgb(240 226 198 / 0.55);
+}
+.mp-name.free.small {
+  font-size: 12px;
+  padding: 6px 7px;
+}
+.past .mp-name svg {
+  opacity: 0.8;
+}
+.mp-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mp-frame path {
+  fill: none;
+  stroke: var(--ink);
+}
+.mp-title {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 264px;
+  height: 90px;
+  margin-left: -132px;
+  background: url(/img/map/title.webp) center top / 100% auto no-repeat;
+  pointer-events: none;
+  text-align: center;
+  transition: opacity .25s;
+}
+.mp-title h2 {
+  margin: 3px 0 0;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .01em;
+}
+.map-d .vw-in {
+  left: 50%;
+  top: calc(var(--pad) + 62px);
+  margin-left: -92px;
+  width: 184px;
+  padding: 6px 0;
+  background: #e6d5b4;
+  border: 1.4px solid var(--ink);
+  box-shadow: inset 0 0 0 3px #e6d5b4, inset 0 0 0 4px var(--ink), 0 5px 9px rgb(30 18 8 / 0.45);
+}
+.map-d .vw-in button {
+  text-align: center;
+}
+.mp-list,
+.mp-add,
+.mp-out {
+  position: absolute;
+  top: 18px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 600;
+  transition: opacity .25s;
+}
+.mp-list {
+  left: 20px;
+}
+.mp-add {
+  right: 20px;
+}
+.mp-out {
+  left: 50%;
+  top: 18px;
+  transform: translateX(-50%);
+  padding: 0 14px;
+  background: rgb(240 226 198 / 0.9);
+  border: 1px solid var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .mp-list:hover,
+  .mp-add:hover {
+    color: var(--red);
+  }
+}
+.ask .mp-add {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mp-scale {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  width: 176px;
+  height: 126px;
+  background: url(/img/map/scale.webp) left bottom / 100% auto no-repeat;
+  transition: opacity .25s;
+}
+.mp-scale p {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 39px;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1;
+}
+.mp-scale svg {
+  position: absolute;
+  left: 24px;
+  bottom: 18px;
+  width: 128px;
+  height: 12px;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+.mp-scale input {
+  position: absolute;
+  left: 17px;
+  bottom: 9px;
+  width: 142px;
+  height: 30px;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  cursor: ew-resize;
+  z-index: 1;
+}
+.mp-scale input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 22px;
+  background: var(--red);
+  clip-path: polygon(50% 100%, 0 35%, 0 0, 100% 0, 100% 35%);
+  margin-top: -12px;
+}
+.mp-scale input::-moz-range-thumb {
+  width: 14px;
+  height: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+  clip-path: polygon(50% 100%, 0 35%, 0 0, 100% 0, 100% 35%);
+}
+.near .mp-title,
+.near .mp-scale,
+.near .mp-list,
+.near .mp-add {
+  opacity: 0;
+  pointer-events: none;
+}
+.near .mp-title {
+  visibility: hidden;
+}
+.near .mp-out {
+  opacity: 1;
+  pointer-events: auto;
+}
+.mp-ribbon {
+  position: absolute;
+  left: 50%;
+  bottom: 128px;
+  width: 350px;
+  height: 89px;
+  margin: 0 0 0 -175px;
+  background: url(/img/map/ribbon.webp) center / 100% auto no-repeat;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleX(0.2);
+  transition: opacity .3s, transform .7s cubic-bezier(0.2, 1.3, 0.3, 1);
+}
+.mp-ribbon span {
+  display: block;
+  margin-top: 11px;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1;
+  transform: rotate(-1deg);
+}
+.whole:not(.near):not(.bow) .mp-ribbon {
+  opacity: 1;
+  transform: none;
+}
+.mp-sheetbox .sh-in {
+  padding: 26px 24px 18px;
+  color: var(--ink);
+  background: url(/img/map/paper.jpg) center / 170% auto;
+  border-top: 1.6px solid var(--ink);
+  box-shadow: inset 0 3px 0 #e2d0b0, inset 0 4px 0 var(--ink);
+}
+.mp-sheetbox .sh-part {
+  font-size: 17px;
+  opacity: 0.8;
+}
+.mp-sheetbox .sh-name {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  width: calc(100% - 50px);
+}
+.mp-sheetbox .sh-note {
+  font: italic 19px "IM Fell DW Pica", serif;
+}
+.mp-sheetbox ::placeholder {
+  color: var(--ink);
+  opacity: 0.42;
+}
+.mp-sheetbox .sh-deep {
+  margin: 20px 0 14px;
+}
+.mp-sheetbox .sh-deep p,
+.mp-sheetbox .li-why {
+  margin: 8px 0 4px;
+  font: italic 17px "IM Fell DW Pica", serif;
+}
+.mp-sheetbox .tally {
+  margin-bottom: 12px;
+}
+.mp-sheetbox .tally path {
+  stroke: var(--ink);
+}
+.mp-sheetbox .tally circle {
+  fill: var(--ink);
+}
+.mp-sheetbox .sh-do {
+  background: var(--red);
+  color: #fbf0da;
+  font-size: 21px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+.mp-sheetbox .sh-do[aria-pressed="true"] {
+  background: none;
+  box-shadow: inset 0 0 0 1.4px var(--ink);
+  color: var(--ink);
+}
+.mp-sheetbox .sh-cut {
+  font-size: 17px;
+}
+.mp-sheetbox h3 {
+  font-size: 27px;
+  font-weight: 600;
+  margin: 14px 0 2px;
+}
+.mp-sheetbox h3:first-of-type {
+  margin-top: 0;
+}
+.mp-sheetbox li {
+  border-top: 1px solid rgb(42 28 18 / 0.35);
+}
+.mp-sheetbox .li-name b {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.mp-sheetbox .cad {
+  --cad: var(--ink);
+  --cadon: #f0e2c6;
+  font-size: 19px;
+}
+.mp-sheetbox .sh-x {
+  background: #d6c2a2;
+  border-radius: 50%;
+}
