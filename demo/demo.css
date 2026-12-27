@@ -1,0 +1,68 @@
+body [data-demo-banner][data-dk-tone="light"] {
+  --dk-surface: #edf2f2;
+  --dk-ink: #16202e;
+  --dk-muted: #435360;
+  font-family: var(--ui);
+}
+body:has(.piece:not([hidden]) .map-d) [data-demo-banner][data-dk-tone="light"] {
+  --dk-surface: #f7efdf;
+  --dk-ink: #2a1c12;
+  --dk-muted: #67513a;
+}
+body:has(.piece:not([hidden]) .metro-d) [data-demo-banner][data-dk-tone="light"] {
+  --dk-surface: #fff;
+  --dk-ink: #000;
+  --dk-muted: #454545;
+}
+body [data-demo-banner] .dk-name {
+  font: 400 20px / 1 "IM Fell DW Pica", Georgia, serif;
+  color: var(--dk-accent);
+}
+body [data-demo-banner] [data-dk-tips] {
+  font: 500 14px / 1.45 var(--ui);
+}
+@media (max-width: 520px) {
+  body [data-demo-banner] :is(.dk-main, .dk-actions) {
+    gap: 4px;
+  }
+  body [data-demo-banner] .dk-brand {
+    display: none;
+  }
+  body [data-demo-banner] :is(button, a) {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 369px) {
+  body [data-demo-banner] {
+    padding-inline: 6px;
+    gap: 2px;
+    font-size: 11px;
+  }
+  body [data-demo-banner] [data-dk-showcase] {
+    margin-left: 0;
+  }
+  body [data-demo-banner] .dk-status {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 840px) {
+  body [data-demo-banner][data-dk-collapsed="true"] {
+    position: relative;
+    inset: auto;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    border-width: 0 0 1px;
+    box-shadow: none;
+  }
+  body [data-demo-banner][data-dk-collapsed="true"] .dk-actions {
+    margin: auto;
+  }
+  body [data-demo-banner][data-dk-collapsed="true"] [data-dk-toggle] {
+    min-height: 26px;
+  }
+}

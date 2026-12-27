@@ -95,7 +95,9 @@ function size() {
   for (const d of SET) {
     const pad = vw < 560 ? 0 : (d.pad ?? 0);
     const free = vh - pad * 2;
-    const s = vw < 480 ? vw / 390 : Math.min(vw / 390, 1.5, free / 600, Math.max(0.8, free / 820));
+    if (free <= 0 || !vw) return;
+    const scale = vw < 480 ? 1.5 : Math.min(1.5, Math.max(0.8, free / 820));
+    const s = Math.min(vw / 390, free / 600, scale);
     const h = Math.max(600, Math.round(free / s));
     const side = (vw / s - 390) / 2;
     const ext = side > 0.01 ? Math.ceil(side) + 1 : 0;
@@ -136,11 +138,7 @@ addEventListener("hashchange", () => {
   const id = location.hash.slice(1);
   if (id !== view && SET.some((d) => d.id === id)) go(id, false);
 });
-let rz = 0;
-addEventListener("resize", () => {
-  clearTimeout(rz);
-  rz = setTimeout(size, 60);
-});
+new ResizeObserver(size).observe(stage);
 const credits = $("#credits");
 credits.onclick = (e) => {
   if (e.target === credits || e.target.closest("button")) credits.close();
